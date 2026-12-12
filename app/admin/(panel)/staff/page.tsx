@@ -65,7 +65,7 @@ export default async function StaffPage() {
     <div className="max-w-5xl space-y-4">
       <PageTitle
         title="Staff"
-        intro="Who can sign in to this panel. Everyone must set up an authenticator app at first sign-in. Deactivate people who leave instead of deleting them, so the history stays intact."
+        intro="Who can sign in to this panel (email and password). Deactivate people who leave instead of deleting them, so the history stays intact."
       />
       {(staff ?? []).map((s) => (
         <Panel key={s.user_id} className={s.active ? "" : "opacity-70"}>

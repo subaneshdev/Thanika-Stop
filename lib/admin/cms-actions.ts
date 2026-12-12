@@ -391,7 +391,7 @@ export async function saveStaffAction(_: FormState, fd: FormData): Promise<FormS
 
 /**
  * Creates a staff login. Needs the service-role key (server only) to create the auth user.
- * Returns a one-time temporary password; the person sets up their authenticator at first sign-in.
+ * Returns a one-time temporary password for the new staff member to sign in with.
  */
 export async function createStaffAction(_: FormState, fd: FormData): Promise<FormState> {
   try {
