@@ -47,6 +47,8 @@ Import the GitHub repo, framework **Next.js**, then set these environment variab
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key for your domain   |
 | `TURNSTILE_SECRET_KEY`           | Turnstile secret, **server only**               |
 
+Turnstile is optional: with neither Turnstile key set, forms work without the check (database rate limits still apply). Set both keys to switch it on.
+
 Never set `NEXT_PUBLIC_ALLOW_DEMO_NUMBERS` in production. In production, forms refuse to
 submit without a Turnstile secret (fail closed).
 
