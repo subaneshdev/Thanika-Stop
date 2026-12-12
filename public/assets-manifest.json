@@ -169,5 +169,15 @@
     "source": "assets-src/real/community-meals.jpg",
     "date": "2026-12-12",
     "needs_consent": true
+  },
+  "hero/street-vanakkam": {
+    "src": "/hero/street-vanakkam.webp",
+    "width": 2400,
+    "height": 1350,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "assets-src/hero/street-vanakkam.jpg",
+    "date": "2026-12-12"
   }
 }

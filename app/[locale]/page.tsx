@@ -73,7 +73,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       ) : null}
 
-      <Hero electionMode={election} monsoon={monsoon} />
+      <Hero electionMode={election} monsoon={monsoon} locale={locale} />
 
       {monsoon ? (
         <section className="relative overflow-hidden bg-tvk-yellow text-ink">
@@ -166,7 +166,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         className="object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:scale-105 group-focus-visible:grayscale-0"
                       />
                     ) : (
-                      <div className="kolam-texture absolute inset-0 flex items-center justify-center">
+                      <div className="kolam-texture absolute inset-0 flex items-center justify-center pb-16">
                         <CategoryIcon
                           slug={c.slug}
                           className="size-20 opacity-90 transition-transform duration-300 group-hover:scale-110"
@@ -185,16 +185,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         </span>
                       </>
                     ) : null}
-                    <span className="relative p-4">
-                      <span className="block text-lg leading-tight font-semibold">
+                    <span className="shop-board relative m-2.5 px-3.5 py-2.5 text-white">
+                      <span className="block text-lg leading-tight font-bold">
                         {en ? c.name_en : c.name_ta}
                       </span>
                       {!en ? (
-                        <span
-                          className={`block text-sm ${photo ? "text-white/80" : "text-muted-foreground"}`}
-                        >
-                          {c.name_en}
-                        </span>
+                        <span className="block text-sm text-white/85">{c.name_en}</span>
                       ) : null}
                     </span>
                   </Link>

@@ -105,6 +105,14 @@ export const ASSETS = [
     prompt: "7 white egrets in flight on a transparent background.",
   },
 
+  {
+    name: "hero/street-vanakkam",
+    aspect: "16:9",
+    ai: true,
+    where: "Home hero (street theme): standing on a Kolathur street, hands in vanakkam",
+    prompt: "Supplied by the office (AI-generated). Do not alter the face.",
+  },
+
   // ── Kolathur places (replace with REAL photos when available)
   {
     name: "kolathur/retteri-lake",
