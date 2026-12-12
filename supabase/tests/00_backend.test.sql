@@ -1,7 +1,7 @@
 -- Thanika Stop · backend tests (§9.7). Run: pnpm db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(43);
+select plan(46);
 
 -- helpers ---------------------------------------------------------------
 create or replace function pg_temp.as_user(p_uid uuid) returns void language plpgsql as $$
@@ -141,6 +141,13 @@ select is((select count(*)::int from public.staff_find_by_phone('9000000102')), 
 select isnt(public.staff_weekly_summary(), null, 'weekly summary works for staff');
 select pg_temp.as_user('b0000000-0000-0000-0000-00000000000b');
 select is(public.staff_weekly_summary(), null, 'weekly summary is null for citizens');
+
+-- notifications plumbing: only the database itself may call Edge Functions; jobs are scheduled
+select pg_temp.as_user('e0000000-0000-0000-0000-00000000000e');
+select throws_ok($$ select public.call_edge('retention') $$, '42501', null, 'staff cannot call call_edge() directly');
+select pg_temp.as_admin();
+select is((select count(*)::int from cron.job where jobname in ('sla-reminders', 'retention')), 2, 'SLA and retention jobs are scheduled');
+select lives_ok($$ select public.call_edge('retention') $$, 'call_edge is a no-op until Vault secrets are set');
 
 select * from finish();
 rollback;

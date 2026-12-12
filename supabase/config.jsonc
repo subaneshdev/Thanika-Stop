@@ -446,6 +446,15 @@
     },
   },
 
+  // Called only by the database (pg_net / pg_cron) with the x-webhook-secret header,
+  // which each function checks itself; no user JWT is involved.
+  "functions": {
+    "notify-status": { "verify_jwt": false },
+    "notify-staff": { "verify_jwt": false },
+    "sla-reminders": { "verify_jwt": false },
+    "retention": { "verify_jwt": false },
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.

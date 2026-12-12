@@ -59,14 +59,12 @@ export async function saveContentAction(_: FormState, fd: FormData): Promise<For
       fd,
     );
     if (isState(d)) return d;
-    const { error } = await supabase
-      .from("site_content")
-      .upsert({
-        key: d.key,
-        value_ta: d.value_ta,
-        value_en: d.value_en,
-        updated_at: new Date().toISOString(),
-      });
+    const { error } = await supabase.from("site_content").upsert({
+      key: d.key,
+      value_ta: d.value_ta,
+      value_en: d.value_en,
+      updated_at: new Date().toISOString(),
+    });
     if (error) return failure(error);
     publicSite();
     return success();

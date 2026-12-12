@@ -50,7 +50,7 @@ next-env.d.ts
 # supabase local state
 /supabase/.temp/
 /supabase/.branches/
-/supabase/functions/.env
+/supabase/functions/.env*
 
 # asset pipeline review copies
 /assets-src/_review/
