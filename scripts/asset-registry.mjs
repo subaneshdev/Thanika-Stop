@@ -106,6 +106,13 @@ export const ASSETS = [
   },
 
   {
+    name: "hero/tvk-event",
+    aspect: "16:9",
+    ai: false,
+    where: "Home hero: real photo from a TVK event, supplied by the office",
+    prompt: "Real photograph supplied by the office. Do not edit.",
+  },
+  {
     name: "hero/street-vanakkam",
     aspect: "16:9",
     ai: true,

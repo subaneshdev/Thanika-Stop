@@ -15,7 +15,7 @@ M = {
   "eyebrow": ("கொளத்தூர் சட்டமன்றத் தொகுதி · KOLATHUR · CHENNAI 600099", "KOLATHUR ASSEMBLY CONSTITUENCY · CHENNAI 600099"),
   "headline": ("மக்கள் சேவகர்", "மக்கள் சேவகர்"),
   "subline": ("MTC N. THANIKA · KOLATHUR'S FELLOW TRAVELLER", "MTC N. THANIKA · KOLATHUR'S FELLOW TRAVELLER"),
-  "heroPhotoAlt": ("எம்.டி.சி. என். தணிகா, கொளத்தூர் தெருவில் வணக்கம் சொல்லி நிற்கிறார்", "MTC N. Thanika standing on a Kolathur street, hands folded in vanakkam"),
+  "heroPhotoAlt": ("எம்.டி.சி. என். தணிகா, தவெக நிகழ்ச்சியில்", "MTC N. Thanika at a TVK event"),
   "heroBoardTag": ("உங்கள் தெரு · உங்கள் குரல்", "Your street · Your voice"),
   "ctaSubmit": ("புகார் அளிக்க", "Submit Issue"), "ctaTrack": ("நிலை அறிய", "Track Issue"),
   "statReceived": ("பெறப்பட்ட புகார்கள்", "Issues received"), "statResolved": ("தீர்க்கப்பட்டவை", "Resolved"),

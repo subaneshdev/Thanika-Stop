@@ -179,5 +179,15 @@
     "placeholder": false,
     "source": "assets-src/hero/street-vanakkam.jpg",
     "date": "2026-12-12"
+  },
+  "hero/tvk-event": {
+    "src": "/hero/tvk-event.webp",
+    "width": 1600,
+    "height": 864,
+    "transparent": false,
+    "ai_generated": false,
+    "placeholder": false,
+    "source": "assets-src/hero/tvk-event.jpg",
+    "date": "2026-12-12"
   }
 }
