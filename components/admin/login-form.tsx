@@ -24,7 +24,7 @@ export function LoginForm({ initialError }: { initialError: string | null }) {
     });
     if (error) {
       setBusy(false);
-      setError("Wrong email or password.");
+      setError(loginError(error.code, error.status, error.name));
       return;
     }
     router.replace("/admin/mfa");
@@ -57,4 +57,17 @@ export function LoginForm({ initialError }: { initialError: string | null }) {
       </Button>
     </form>
   );
+}
+
+/** Clear reasons for the setup problems an office admin can fix; credentials stay generic. */
+function loginError(code?: string, status?: number, name?: string) {
+  if (code === "email_not_confirmed")
+    return "This email isn't confirmed yet. In Supabase → Authentication → Users, confirm the user (or re-add it with Auto confirm).";
+  if (code === "email_provider_disabled")
+    return "Email sign-in is turned off. In Supabase → Authentication → Sign In / Providers, turn Email on (keep sign-ups off).";
+  if (name === "AuthRetryableFetchError" || status === 0 || (status ?? 0) >= 500)
+    return "Can't reach the sign-in server. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY on Vercel, then redeploy.";
+  if (code === "over_request_rate_limit" || status === 429)
+    return "Too many attempts. Wait a few minutes and try again.";
+  return "Wrong email or password.";
 }
