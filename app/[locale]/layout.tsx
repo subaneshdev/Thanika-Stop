@@ -6,10 +6,17 @@ import { MobileBottomBar } from "@/components/site/mobile-bottom-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { routing } from "@/i18n/routing";
-import { getSettings } from "@/lib/data";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { WelcomeCard } from "@/components/welcome/welcome-card";
+import { getAsset } from "@/lib/assets";
+import { getCategories, getContent, getSettings, pick } from "@/lib/data";
 import { publicEnv } from "@/lib/env";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+
+// A REAL recording of his voice only. Never generated or cloned.
+const hasWelcomeAudio = existsSync(path.join(process.cwd(), "public/welcome/welcome-ta.mp3"));
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -40,7 +47,17 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const [settings, content, categories, tw] = await Promise.all([
+    getSettings(),
+    getContent(),
+    getCategories(),
+    getTranslations({ locale, namespace: "welcome" }),
+  ]);
+  const welcome = content.welcome;
+  const welcomeText = welcome ? pick(locale, welcome.ta, welcome.en) : tw("defaultText");
+  const categoryNames = Object.fromEntries(
+    categories.map((c) => [c.slug, pick(locale, c.name_ta, c.name_en)]),
+  );
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
@@ -51,6 +68,15 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter />
+          <WelcomeCard
+            text={welcomeText}
+            categoryNames={categoryNames}
+            vanakkam={getAsset("welcome/welcome-vanakkam")}
+            invite={getAsset("welcome/welcome-invite")}
+            chipFace={getAsset("welcome/thanika-smile")}
+            audioSrc={locale === "ta" && hasWelcomeAudio ? "/welcome/welcome-ta.mp3" : null}
+            electionMode={settings.election_mode}
+          />
           <MobileBottomBar phone={settings.office_phone} whatsapp={settings.office_whatsapp} />
         </NextIntlClientProvider>
       </body>

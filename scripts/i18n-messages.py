@@ -178,6 +178,17 @@ M = {
   "quick": ("விரைவு இணைப்புகள்", "Quick links"), "engage": ("பங்கேற்க", "Engage"), "office": ("அலுவலகத் தொடர்பு", "Office contact"),
   "social": ("சமூக ஊடகம்", "Social"), "rights": ("© {year} தணிகா ஸ்டாப்", "© {year} Thanika Stop"),
  },
+ "welcome": {
+  "hello": ("வணக்கம்! 🙏", "Vanakkam! 🙏"),
+  "signature": ("— அலுவலகம், எம்.டி.சி. என். தணிகா", "— Office of MTC N. Thanika"),
+  "cta": ("புகார் பதிவு செய்ய", "Register a Grievance"), "later": ("பின்னர்", "Maybe later"),
+  "close": ("மூடு", "Close"), "quick": ("விரைவு வகைகள்", "Quick categories"),
+  "dialog": ("வரவேற்பு", "Welcome"),
+  "defaultText": ('தணிகா ஸ்டாப்புக்கு வருக! நான் உங்கள் எம்.டி.சி. என். தணிகா. கொளத்தூரின் ஒவ்வொரு தெருவின் பிரச்சனையும் எனக்கு முக்கியம். குடிநீர், சாலை, கழிவுநீர், தெருவிளக்கு — எதுவாக இருந்தாலும் இங்கே பதிவு செய்யுங்கள். உங்களுக்கு ஒரு டிக்கெட் எண் கிடைக்கும். தீர்வு வரும் வரை நானும் என் குழுவும் உங்களுடன் இருப்போம்.', "Welcome to Thanika Stop! I'm your MTC N. Thanika. Every street's problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You'll get a ticket number, and my team and I will stay with you until it's solved."),
+  "chip": ("உதவி வேண்டுமா? புகார் பதிவு செய்யுங்கள்", "Need help? Register a grievance"),
+  "chipOpen": ("வரவேற்பு செய்தியை மீண்டும் காட்டு", "Show the welcome message again"),
+  "listen": ("🔊 அவர் குரலில் கேளுங்கள்", "🔊 Listen in his voice"),
+ },
 }
 def build(i):
   def rec(d):
