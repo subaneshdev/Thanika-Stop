@@ -24,7 +24,7 @@ pnpm dev                        # http://localhost:3000 → /ta
 
 After `pnpm db:reset`: staff sign in at `/admin` with `admin@demo.local` / `demo-admin-password`
 (also `coordinator@…` and `volunteer@…` with `demo-coordinator-password` / `demo-volunteer-password`).
-The first sign-in asks you to set up an authenticator app. Demo residents track with
+Demo residents track with
 `+91 00000 00001` / `00002` when `NEXT_PUBLIC_ALLOW_DEMO_NUMBERS=1`.
 
 ## Scripts

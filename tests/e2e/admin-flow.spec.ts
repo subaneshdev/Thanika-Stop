@@ -1,51 +1,23 @@
-import { createClient } from "@supabase/supabase-js";
 import { expect, test, type Page } from "@playwright/test";
-import { totp } from "./totp";
 
 // Needs a running local Supabase with the demo seed. Enable with E2E_SUPABASE=1.
 test.skip(!process.env.E2E_SUPABASE, "requires local Supabase");
 test.describe.configure({ mode: "serial" });
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const service = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-
-/** Removes TOTP factors from a demo account so each run enrols fresh. */
-async function resetFactors(email: string) {
-  const admin = createClient(url, service, { auth: { persistSession: false } });
-  const { data } = await admin.auth.admin.listUsers();
-  const user = data.users.find((u) => u.email === email);
-  if (!user) throw new Error(`no demo user ${email}`);
-  const { data: f } = await admin.auth.admin.mfa.listFactors({ userId: user.id });
-  for (const factor of f?.factors ?? [])
-    await admin.auth.admin.mfa.deleteFactor({ userId: user.id, id: factor.id });
-}
-
 async function signIn(page: Page, email: string, password: string) {
-  await resetFactors(email);
   await page.goto("/admin");
   await page.waitForLoadState("networkidle");
   await expect(page).toHaveURL(/\/admin\/login/);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page).toHaveURL(/\/admin\/mfa/);
-  const secret = (await page.getByTestId("totp-secret").textContent())!.trim();
-  await page.getByLabel("6-digit code").fill(totp(secret));
-  await page.getByRole("button", { name: "Verify" }).click();
   await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible({ timeout: 15_000 });
 }
 
-test("password alone does not open the panel", async ({ page }) => {
-  await resetFactors("coordinator@demo.local");
-  await page.goto("/admin/login");
-  await page.waitForLoadState("networkidle");
-  await page.getByLabel("Email").fill("coordinator@demo.local");
-  await page.getByLabel("Password").fill("demo-coordinator-password");
-  await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page).toHaveURL(/\/admin\/mfa/);
+test("signed-out visitors can't reach the panel or the export", async ({ page }) => {
   await page.goto("/admin");
   await page.waitForLoadState("networkidle");
-  await expect(page).toHaveURL(/\/admin\/mfa/);
+  await expect(page).toHaveURL(/\/admin\/login/);
   const res = await page.request.get("/admin/export");
   expect(res.status()).toBe(401);
 });

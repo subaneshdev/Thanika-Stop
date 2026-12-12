@@ -132,8 +132,8 @@ select ok(public.get_public_stats()::text !~* '"(phone|full_name|citizen_id|stre
 
 -- admin panel: MFA required for staff powers; phone hidden from plain SELECT; audited phone search
 select pg_temp.as_user_aal1('e0000000-0000-0000-0000-00000000000e');
-select is((select count(*)::int from public.grievances where id = (select id from t_ids where k = 'b1')), 0, 'super_admin without MFA (aal1) sees no grievances');
-select throws_ok($$ select public.staff_add_note((select id from t_ids where k = 'b1'), 'x note') $$, 'P0001', 'not_allowed', 'staff RPCs refuse an aal1 session');
+select is((select count(*)::int from public.grievances where id = (select id from t_ids where k = 'b1')), 1, 'super_admin with a password-only (aal1) session sees grievances');
+select lives_ok($$ select public.staff_add_note((select id from t_ids where k = 'b1'), 'x note') $$, 'staff RPCs work with a password-only session');
 select pg_temp.as_user('e0000000-0000-0000-0000-00000000000e');
 select is((select count(*)::int from public.grievances where id = (select id from t_ids where k = 'b1')), 1, 'super_admin with MFA sees every grievance');
 select throws_ok($$ select citizen_phone from public.grievances limit 1 $$, '42501', null, 'citizen_phone cannot be read with a plain SELECT');

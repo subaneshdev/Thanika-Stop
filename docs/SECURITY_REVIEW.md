@@ -5,22 +5,22 @@ Reviewed 12 Dec 2026 against §13 of the brief. Automated checks run in `pnpm db
 
 ## Database (Supabase)
 
-| Check                                                                                                                                  | Result                                                                 |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| RLS enabled on every `public` table                                                                                                    | Yes, enforced by a test                                                |
-| Citizens write only through `security definer` RPCs (`submit_grievance`, `attach_citizen_media`, `rate_grievance`, `reopen_grievance`) | Yes; no INSERT grant on `grievances`                                   |
-| Every `security definer` function pins `search_path`                                                                                   | Yes (checked in `pg_proc`)                                             |
-| Staff powers need TOTP MFA (`aal2`) inside the database, not just the UI                                                               | Yes; `is_staff()` / `staff_role_of()` check the JWT `aal`; tested      |
-| Coordinators see only their areas; volunteers only assigned tickets                                                                    | Yes; tested                                                            |
-| Internal notes never reach citizens (RLS + public timeline)                                                                            | Yes; tested                                                            |
-| Citizen mobile hidden from plain SELECT, even for staff                                                                                | Yes; column privilege. Reveal and phone search go through audited RPCs |
-| Tracking needs ticket **and** matching mobile; result has no name/phone/internal notes                                                 | Yes; tested                                                            |
-| Rate limits on submissions (per session and per mobile)                                                                                | Yes, in `submit_grievance`                                             |
-| `TRUNCATE`/`TRIGGER`/`REFERENCES` revoked from API roles; public can't write CMS tables                                                | Yes (migration 0008); tested                                           |
-| Public statistics contain no personal fields                                                                                           | Yes; tested                                                            |
-| Audit log of staff actions (status, assign, notes, reveals, CMS, staff, requests)                                                      | Yes; super-admin read only                                             |
-| Storage: `grievance-media` private, 5 MB, MIME allow-list; citizens limited to their own folder                                        | Yes                                                                    |
-| Edge Functions: shared secret (constant-time), ids-only payloads, service role server-side                                             | Yes; `call_edge()` not callable by API roles; tested                   |
+| Check                                                                                                                                                                                             | Result                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| RLS enabled on every `public` table                                                                                                                                                               | Yes, enforced by a test                                                 |
+| Citizens write only through `security definer` RPCs (`submit_grievance`, `attach_citizen_media`, `rate_grievance`, `reopen_grievance`)                                                            | Yes; no INSERT grant on `grievances`                                    |
+| Every `security definer` function pins `search_path`                                                                                                                                              | Yes (checked in `pg_proc`)                                              |
+| Staff powers checked inside the database (`is_staff()` / `staff_role_of()`), not just the UI. **The office chose password-only staff sign-in (no MFA) on 2026-12-12**: use a long unique password | Yes; `is_staff()` / `staff_role_of()` check an active staff row; tested |
+| Coordinators see only their areas; volunteers only assigned tickets                                                                                                                               | Yes; tested                                                             |
+| Internal notes never reach citizens (RLS + public timeline)                                                                                                                                       | Yes; tested                                                             |
+| Citizen mobile hidden from plain SELECT, even for staff                                                                                                                                           | Yes; column privilege. Reveal and phone search go through audited RPCs  |
+| Tracking needs ticket **and** matching mobile; result has no name/phone/internal notes                                                                                                            | Yes; tested                                                             |
+| Rate limits on submissions (per session and per mobile)                                                                                                                                           | Yes, in `submit_grievance`                                              |
+| `TRUNCATE`/`TRIGGER`/`REFERENCES` revoked from API roles; public can't write CMS tables                                                                                                           | Yes (migration 0008); tested                                            |
+| Public statistics contain no personal fields                                                                                                                                                      | Yes; tested                                                             |
+| Audit log of staff actions (status, assign, notes, reveals, CMS, staff, requests)                                                                                                                 | Yes; super-admin read only                                              |
+| Storage: `grievance-media` private, 5 MB, MIME allow-list; citizens limited to their own folder                                                                                                   | Yes                                                                     |
+| Edge Functions: shared secret (constant-time), ids-only payloads, service role server-side                                                                                                        | Yes; `call_edge()` not callable by API roles; tested                    |
 
 ## Web app
 
@@ -55,4 +55,4 @@ Reviewed 12 Dec 2026 against §13 of the brief. Automated checks run in `pnpm db
 
 - Verify areas/wards, helplines, civic contacts and office details (see PLACEHOLDERS.md).
 - Approve WhatsApp templates in Meta Business before enabling notifications.
-- Turn on MFA (TOTP) and anonymous sign-ins in the Supabase dashboard (DEPLOY.md).
+- Turn on anonymous sign-ins in the Supabase dashboard (DEPLOY.md). Staff sign in with password only (office decision); keep the password long and unique.

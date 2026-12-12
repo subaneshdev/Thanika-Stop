@@ -27,7 +27,7 @@ export function LoginForm({ initialError }: { initialError: string | null }) {
       setError(loginError(error.code, error.status, error.name));
       return;
     }
-    router.replace("/admin/mfa");
+    router.replace("/admin");
     router.refresh();
   }
 

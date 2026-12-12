@@ -18,7 +18,7 @@ Dashboard settings (Authentication):
 
 - **Sign In / Providers → Anonymous sign-ins: ON.** Residents get a private anonymous session when they submit; without it the complaint form cannot save.
 - **Allow new users to sign up: ON** (anonymous sign-ins need it), but **Email provider → "Allow new users to sign up": OFF**, so only staff created in the admin panel can log in with email.
-- **Multi-Factor → TOTP: enabled** (enrol + verify). Staff must use an authenticator app; the database refuses staff actions without it.
+- Multi-Factor is not needed: the office chose password-only staff sign-in.
 - **URL Configuration → Site URL:** `https://<your-domain>`.
 - Rate limits: keep the defaults (anonymous sign-ins are rate limited per IP).
 
@@ -30,7 +30,7 @@ Create the first super admin (once):
    insert into public.staff (user_id, role, display_name)
    select id, 'super_admin', 'Office Admin' from auth.users where email = '<that email>';
    ```
-3. Sign in at `https://<your-domain>/admin`, scan the QR code with an authenticator app.
+3. Sign in at `https://<your-domain>/admin/login` with that email and password.
    Add other staff from **Admin → Staff** (needs the service-role key on Vercel).
 
 ## 2. Vercel

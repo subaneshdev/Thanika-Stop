@@ -7,9 +7,4 @@ set value = jsonb_build_object(
 )
 where key = 'leader_title' and coalesce(value->>'ta', '') = '' and coalesce(value->>'en', '') = '';
 
-insert into public.site_settings (key, value)
-select 'leader_title', jsonb_build_object(
-  'ta', 'சென்னை வடமேற்கு மாவட்டக் கழகச் செயலாளர், கொளத்தூர் சட்டமன்றத் தொகுதி',
-  'en', 'Chennai North-West District Party Secretary, Kolathur Assembly Constituency'
-)
-where not exists (select 1 from public.site_settings where key = 'leader_title');
+-- If the row doesn't exist yet, the app falls back to the same title (lib/data.ts) and the seed adds it.

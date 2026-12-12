@@ -19,8 +19,9 @@ type Check =
   | { ok: false; reason: "no_backend" | "signed_out" | "not_staff" | "needs_mfa" | "forbidden" };
 
 /**
- * Who is calling, and may they use the staff panel? Staff must be active in `staff` and have
- * passed a TOTP second factor (aal2). The database enforces the same rule in is_staff().
+ * Who is calling, and may they use the staff panel? Staff must be signed in with email and
+ * password and be active in `staff` (the office chose no second factor). The database enforces
+ * the same rule in is_staff().
  */
 export async function checkStaff(roles?: StaffRole[]): Promise<Check> {
   if (!hasSupabase()) return { ok: false, reason: "no_backend" };
@@ -35,8 +36,6 @@ export async function checkStaff(roles?: StaffRole[]): Promise<Check> {
     .eq("user_id", user.id)
     .maybeSingle();
   if (!staff?.active) return { ok: false, reason: "not_staff" };
-  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (aal?.currentLevel !== "aal2") return { ok: false, reason: "needs_mfa" };
   if (roles && !roles.includes(staff.role)) return { ok: false, reason: "forbidden" };
   return {
     ok: true,
