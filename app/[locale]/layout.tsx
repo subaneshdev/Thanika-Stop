@@ -43,7 +43,7 @@ export default async function LocaleLayout({
   const settings = await getSettings();
 
   return (
-    <html lang={locale} className={fontVariables}>
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider>
           <SiteHeader />

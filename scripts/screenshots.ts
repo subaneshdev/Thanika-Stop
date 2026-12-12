@@ -28,6 +28,15 @@ async function main() {
       for (const route of routes) {
         const url = `${BASE_URL}/${locale}${route ? `/${route}` : ""}`;
         await page.goto(url, { waitUntil: "networkidle" });
+        // Scroll through the page so lazy images load, then return to the top.
+        await page.evaluate(async () => {
+          for (let y = 0; y < document.body.scrollHeight; y += 600) {
+            window.scrollTo(0, y);
+            await new Promise((r) => setTimeout(r, 120));
+          }
+          window.scrollTo(0, 0);
+        });
+        await page.waitForLoadState("networkidle");
         const name = `${route.replaceAll("/", "_") || "home"}-${locale}-${width}.png`;
         await page.screenshot({ path: path.join(outDir, name), fullPage: true });
         console.log("saved", name);

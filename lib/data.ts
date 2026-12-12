@@ -139,3 +139,54 @@ export const pick = (
   ta: string | null | undefined,
   en: string | null | undefined,
 ) => (locale === "en" ? en || ta : ta || en) ?? "";
+
+export type Activity = {
+  id: string;
+  kind: "meeting" | "field_visit" | "welfare" | "event";
+  title_ta: string;
+  title_en: string | null;
+  body_ta: string | null;
+  body_en: string | null;
+  cover_path: string | null;
+  photo_paths: string[];
+  happened_on: string;
+  demo: boolean;
+};
+
+export async function getActivities(limit = 50, kind?: string): Promise<Activity[]> {
+  if (!hasSupabase()) return [];
+  const supabase = await createClient();
+  let q = supabase
+    .from("activities")
+    .select(
+      "id, kind, title_ta, title_en, body_ta, body_en, cover_path, photo_paths, happened_on, demo",
+    )
+    .eq("published", true)
+    .order("happened_on", { ascending: false })
+    .limit(limit);
+  if (kind) q = q.eq("kind", kind);
+  const { data } = await q;
+  return (data ?? []) as Activity[];
+}
+
+export async function getActivity(id: string): Promise<Activity | null> {
+  if (!hasSupabase() || !/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("activities")
+    .select(
+      "id, kind, title_ta, title_en, body_ta, body_en, cover_path, photo_paths, happened_on, demo",
+    )
+    .eq("id", id)
+    .eq("published", true)
+    .maybeSingle();
+  return (data as Activity) ?? null;
+}
+
+/** Public URL for files in the public-assets bucket. */
+export function publicAssetUrl(path: string | null | undefined) {
+  if (!path) return null;
+  if (/^https?:\/\//.test(path) || path.startsWith("/")) return path;
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  return `${base}/storage/v1/object/public/public-assets/${path}`;
+}

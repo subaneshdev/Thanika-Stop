@@ -1,1 +1,173 @@
-{}
+{
+  "hero/hero-main": {
+    "src": "/hero/hero-main.webp",
+    "width": 960,
+    "height": 1200,
+    "transparent": true,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "assets-src/hero/hero-main.png",
+    "date": "2026-12-12"
+  },
+  "hero/hero-profile": {
+    "src": "/hero/hero-profile.webp",
+    "width": 768,
+    "height": 960,
+    "transparent": true,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "assets-src/hero/hero-profile.png",
+    "date": "2026-12-12"
+  },
+  "welcome/welcome-vanakkam": {
+    "src": "/welcome/welcome-vanakkam.webp",
+    "width": 1224,
+    "height": 1530,
+    "transparent": true,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "assets-src/welcome/welcome-vanakkam.png",
+    "date": "2026-12-12"
+  },
+  "welcome/thanika-smile": {
+    "src": "/welcome/thanika-smile.webp",
+    "width": 960,
+    "height": 1200,
+    "transparent": true,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "assets-src/welcome/thanika-smile.png",
+    "date": "2026-12-12"
+  },
+  "welcome/face-front-neutral": {
+    "src": "/welcome/face-front-neutral.webp",
+    "width": 828,
+    "height": 611,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "references/thanika/head-sheet.png",
+    "date": "2026-12-12"
+  },
+  "welcome/face-front-smile": {
+    "src": "/welcome/face-front-smile.webp",
+    "width": 830,
+    "height": 611,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "references/thanika/head-sheet.png",
+    "date": "2026-12-12"
+  },
+  "welcome/face-front-speaking": {
+    "src": "/welcome/face-front-speaking.webp",
+    "width": 829,
+    "height": 611,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "references/thanika/head-sheet.png",
+    "date": "2026-12-12"
+  },
+  "welcome/face-34-left-smile": {
+    "src": "/welcome/face-34-left-smile.webp",
+    "width": 828,
+    "height": 611,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "references/thanika/head-sheet.png",
+    "date": "2026-12-12"
+  },
+  "welcome/face-profile-left": {
+    "src": "/welcome/face-profile-left.webp",
+    "width": 830,
+    "height": 611,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "references/thanika/head-sheet.png",
+    "date": "2026-12-12"
+  },
+  "welcome/face-34-right-smile": {
+    "src": "/welcome/face-34-right-smile.webp",
+    "width": 829,
+    "height": 611,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": false,
+    "source": "references/thanika/head-sheet.png",
+    "date": "2026-12-12"
+  },
+  "kolathur/retteri-lake": {
+    "src": "/kolathur/retteri-lake.webp",
+    "width": 2400,
+    "height": 1350,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": true,
+    "source": "assets-src/kolathur/retteri-lake.jpg",
+    "date": "2026-12-12"
+  },
+  "kolathur/fish-market": {
+    "src": "/kolathur/fish-market.webp",
+    "width": 2400,
+    "height": 1350,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": true,
+    "source": "assets-src/kolathur/fish-market.jpg",
+    "date": "2026-12-12"
+  },
+  "kolathur/street-morning": {
+    "src": "/kolathur/street-morning.webp",
+    "width": 1800,
+    "height": 1013,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": true,
+    "source": "assets-src/kolathur/street-morning.jpg",
+    "date": "2026-12-12"
+  },
+  "kolathur/bus-stop": {
+    "src": "/kolathur/bus-stop.webp",
+    "width": 2400,
+    "height": 1350,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": true,
+    "source": "assets-src/kolathur/bus-stop.jpg",
+    "date": "2026-12-12"
+  },
+  "kolathur/bus-shelter": {
+    "src": "/kolathur/bus-shelter.webp",
+    "width": 2400,
+    "height": 1350,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": true,
+    "source": "assets-src/kolathur/bus-shelter.jpg",
+    "date": "2026-12-12"
+  },
+  "sections/other": {
+    "src": "/sections/other.webp",
+    "width": 1800,
+    "height": 1013,
+    "transparent": false,
+    "ai_generated": true,
+    "placeholder": true,
+    "source": "assets-src/sections/other.jpg",
+    "date": "2026-12-12"
+  },
+  "real/community-meals": {
+    "src": "/real/community-meals.webp",
+    "width": 720,
+    "height": 1280,
+    "transparent": false,
+    "ai_generated": false,
+    "placeholder": false,
+    "source": "assets-src/real/community-meals.jpg",
+    "date": "2026-12-12",
+    "needs_consent": true
+  }
+}
