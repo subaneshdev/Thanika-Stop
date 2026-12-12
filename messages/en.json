@@ -16,8 +16,8 @@
   "home": {
     "eyebrow": "KOLATHUR ASSEMBLY CONSTITUENCY · CHENNAI 600099",
     "headline": "மக்கள் சேவகர்",
-    "subline": "MTC N. THANIKA · KOLATHUR'S FELLOW TRAVELLER",
-    "heroPhotoAlt": "MTC N. Thanika at a TVK event",
+    "subline": "M.T.C. N. THANIKA",
+    "heroPhotoAlt": "M.T.C. N. Thanika at a TVK event",
     "heroBoardTag": "Your street · Your voice",
     "ctaSubmit": "Submit Issue",
     "ctaTrack": "Track Issue",
@@ -291,22 +291,23 @@
     "requestDone": "Request received. We'll respond within 30 days."
   },
   "footer": {
-    "aiNote": "Some images of MTC N. Thanika on this site are AI-generated from approved photographs.",
+    "aiNote": "Some images of M.T.C. N. Thanika on this site are AI-generated from approved photographs.",
     "quick": "Quick links",
     "engage": "Engage",
     "office": "Office contact",
     "social": "Social",
-    "rights": "© {year} Thanika Stop"
+    "rights": "© {year} Thanika Stop",
+    "officeOf": "Office of M.T.C. N. Thanika"
   },
   "welcome": {
     "hello": "Vanakkam! 🙏",
-    "signature": "— Office of MTC N. Thanika",
+    "signature": "— Office of M.T.C. N. Thanika",
     "cta": "Register a Grievance",
     "later": "Maybe later",
     "close": "Close",
     "quick": "Quick categories",
     "dialog": "Welcome",
-    "defaultText": "Welcome to Thanika Stop! I'm your MTC N. Thanika. Every street's problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You'll get a ticket number, and my team and I will stay with you until it's solved.",
+    "defaultText": "Welcome to Thanika Stop! I'm your M.T.C. N. Thanika. Every street's problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You'll get a ticket number, and my team and I will stay with you until it's solved.",
     "chip": "Need help? Register a grievance",
     "chipOpen": "Show the welcome message again",
     "listen": "🔊 Listen in his voice"

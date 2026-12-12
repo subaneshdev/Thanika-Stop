@@ -16,7 +16,7 @@
   "home": {
     "eyebrow": "கொளத்தூர் சட்டமன்றத் தொகுதி · KOLATHUR · CHENNAI 600099",
     "headline": "மக்கள் சேவகர்",
-    "subline": "MTC N. THANIKA · KOLATHUR'S FELLOW TRAVELLER",
+    "subline": "M.T.C. N. THANIKA",
     "heroPhotoAlt": "எம்.டி.சி. என். தணிகா, தவெக நிகழ்ச்சியில்",
     "heroBoardTag": "உங்கள் தெரு · உங்கள் குரல்",
     "ctaSubmit": "புகார் அளிக்க",
@@ -296,7 +296,8 @@
     "engage": "பங்கேற்க",
     "office": "அலுவலகத் தொடர்பு",
     "social": "சமூக ஊடகம்",
-    "rights": "© {year} தணிகா ஸ்டாப்"
+    "rights": "© {year} தணிகா ஸ்டாப்",
+    "officeOf": "எம்.டி.சி. என். தணிகா அலுவலகம்"
   },
   "welcome": {
     "hello": "வணக்கம்! 🙏",

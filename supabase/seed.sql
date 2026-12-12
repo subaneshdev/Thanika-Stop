@@ -52,7 +52,7 @@ insert into public.site_settings (key, value) values
   ('monsoon_mode', 'false'),
   ('election_mode', 'false'),
   ('maintenance_mode', 'false'),
-  ('leader_title', jsonb_build_object('ta', null, 'en', null, 'placeholder', 'Chennai North West District Secretary, TVK')),
+  ('leader_title', jsonb_build_object('ta', 'சென்னை வடமேற்கு மாவட்டக் கழகச் செயலாளர், கொளத்தூர் சட்டமன்றத் தொகுதி', 'en', 'Chennai North-West District Party Secretary, Kolathur Assembly Constituency')),
   ('office_phone', 'null'),
   ('office_whatsapp', 'null'),
   ('office_email', 'null'),

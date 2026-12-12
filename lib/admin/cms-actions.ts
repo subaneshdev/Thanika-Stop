@@ -230,7 +230,8 @@ export async function saveSettingsAction(_: FormState, fd: FormData): Promise<Fo
         value: {
           ta: nullable(g("leader_title_ta")),
           en: nullable(g("leader_title_en")),
-          placeholder: "Chennai North West District Secretary, TVK",
+          placeholder:
+            "Chennai North-West District Party Secretary, Kolathur Assembly Constituency",
         },
       },
       { key: "office_phone", value: phoneOrNull("office_phone") },

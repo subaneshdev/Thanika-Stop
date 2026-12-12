@@ -20,10 +20,12 @@ export async function Hero({
   electionMode,
   monsoon,
   locale,
+  leaderTitle,
 }: {
   electionMode: boolean;
   monsoon: boolean;
   locale: string;
+  leaderTitle?: string | null;
 }) {
   const t = await getTranslations("home");
   const tb = await getTranslations("brand");
@@ -86,6 +88,11 @@ export async function Hero({
             >
               {t("subline")}
             </p>
+            {leaderTitle ? (
+              <p className="mt-1 text-sm leading-snug font-semibold text-white/90 sm:text-[15px]">
+                {leaderTitle}
+              </p>
+            ) : null}
           </div>
 
           <div className="md:pb-1">

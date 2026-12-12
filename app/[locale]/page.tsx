@@ -73,7 +73,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       ) : null}
 
-      <Hero electionMode={election} monsoon={monsoon} locale={locale} />
+      <Hero
+        electionMode={election}
+        monsoon={monsoon}
+        locale={locale}
+        leaderTitle={pick(locale, settings.leader_title?.ta, settings.leader_title?.en)}
+      />
 
       {monsoon ? (
         <section className="relative overflow-hidden bg-tvk-yellow text-ink">

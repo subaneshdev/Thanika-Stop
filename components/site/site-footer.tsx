@@ -18,6 +18,7 @@ export async function SiteFooter() {
     getLocale(),
     getSettings(),
   ]);
+  const leaderTitle = pick(locale, settings.leader_title?.ta, settings.leader_title?.en);
   const address = pick(locale, settings.office_address?.ta, settings.office_address?.en);
   const pending = locale === "en" ? "To be added soon" : "விரைவில் சேர்க்கப்படும்";
 
@@ -44,6 +45,10 @@ export async function SiteFooter() {
               ? "Your stop for every problem — we ride with you till it's solved."
               : "உங்கள் குறைக்கு இங்கே ஒரு நிறுத்தம், தீர்வு வரை எங்கள் பயணம்"}
           </p>
+          <div className="text-sm">
+            <p className="font-bold text-tvk-yellow">{t("officeOf")}</p>
+            {leaderTitle ? <p className="max-w-xs text-white/85">{leaderTitle}</p> : null}
+          </div>
           <Stamp600099 className="h-20 w-20 [&_*]:stroke-white [&_text]:fill-white" />
         </div>
 
