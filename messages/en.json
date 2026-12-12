@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "Thanika Stop · Kolathur Public Grievance Portal",
+    "description": "A public grievance portal for the people of Kolathur. Your stop for every problem — we ride with you till it's solved."
+  },
+  "brand": {
+    "name": "Thanika Stop",
+    "tagline": "Your stop for every problem — we ride with you till it's solved.",
+    "short": "Next stop: Solution."
+  },
+  "lang": { "label": "Language", "ta": "தமிழ்", "en": "EN" },
+  "home": {
+    "eyebrow": "Kolathur · Chennai 600099",
+    "building": "The portal is under construction",
+    "phase": "Phase 0 · Setup"
+  }
+}
