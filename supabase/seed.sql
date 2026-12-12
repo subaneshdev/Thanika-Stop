@@ -144,6 +144,8 @@ update public.grievances g set
 from d, public.categories c
 where g.street = d.street and g.demo and c.id = g.category_id;
 
+update public.grievances g set citizen_phone = p.phone, citizen_name = p.full_name
+  from public.profiles p where p.id = g.citizen_id and g.demo;
 update public.grievances set resolved_at = created_at + interval '4 days' where demo and status in ('resolved','closed');
 update public.grievances set rating = 5, feedback = 'DEMO feedback' where demo and street = 'DEMO Street 5';
 update public.grievance_updates u set created_at = g.created_at from public.grievances g where u.grievance_id = g.id and g.demo;

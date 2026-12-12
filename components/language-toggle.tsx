@@ -5,7 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-export function LanguageToggle() {
+export function LanguageToggle({ inverted }: { inverted?: boolean }) {
   const t = useTranslations("lang");
   const locale = useLocale();
   const pathname = usePathname();
@@ -25,7 +25,13 @@ export function LanguageToggle() {
             aria-current={l === locale ? "true" : undefined}
             className={cn(
               "inline-flex min-h-12 min-w-12 items-center justify-center rounded-input px-2",
-              l === locale ? "text-tvk-red underline underline-offset-4" : "text-charcoal",
+              l === locale
+                ? inverted
+                  ? "text-tvk-yellow underline underline-offset-4"
+                  : "text-tvk-red underline underline-offset-4"
+                : inverted
+                  ? "text-white"
+                  : "text-charcoal",
             )}
           >
             {t(l)}

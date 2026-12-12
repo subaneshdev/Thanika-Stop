@@ -322,6 +322,8 @@ export type Database = {
           assigned_to: string | null;
           category_id: number;
           citizen_id: string;
+          citizen_name: string | null;
+          citizen_phone: string | null;
           closed_at: string | null;
           consent_at: string;
           created_at: string;
@@ -353,6 +355,8 @@ export type Database = {
           assigned_to?: string | null;
           category_id: number;
           citizen_id: string;
+          citizen_name?: string | null;
+          citizen_phone?: string | null;
           closed_at?: string | null;
           consent_at: string;
           created_at?: string;
@@ -382,6 +386,8 @@ export type Database = {
           assigned_to?: string | null;
           category_id?: number;
           citizen_id?: string;
+          citizen_name?: string | null;
+          citizen_phone?: string | null;
           closed_at?: string | null;
           consent_at?: string;
           created_at?: string;
@@ -663,10 +669,13 @@ export type Database = {
       };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
       rate_grievance: {
-        Args: { p_feedback: string; p_id: string; p_rating: number };
+        Args: { p_feedback: string; p_phone: string; p_rating: number; p_ticket: string };
         Returns: undefined;
       };
-      reopen_grievance: { Args: { p_id: string; p_reason: string }; Returns: undefined };
+      reopen_grievance: {
+        Args: { p_phone: string; p_reason: string; p_ticket: string };
+        Returns: undefined;
+      };
       staff_add_note: { Args: { p_id: string; p_note: string }; Returns: undefined };
       staff_assign: { Args: { p_assignee: string; p_id: string }; Returns: undefined };
       staff_duplicate_hints: {
@@ -706,6 +715,7 @@ export type Database = {
           p_lang: string;
           p_lat: number;
           p_lng: number;
+          p_phone: string;
           p_street: string;
           p_title: string;
           p_urgency: Database["public"]["Enums"]["urgency_level"];
@@ -717,6 +727,7 @@ export type Database = {
         }[];
       };
       subscribe_updates: { Args: { p_lang: string; p_phone: string }; Returns: undefined };
+      track_grievance: { Args: { p_phone: string; p_ticket: string }; Returns: Json };
     };
     Enums: {
       grievance_status:

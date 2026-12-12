@@ -1,7 +1,7 @@
 -- Thanika Stop · backend tests (§9.7). Run: pnpm db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(32);
+select plan(36);
 
 -- helpers ---------------------------------------------------------------
 create or replace function pg_temp.as_user(p_uid uuid) returns void language plpgsql as $$
@@ -39,19 +39,19 @@ grant all on t_ids to authenticated, anon;
 select pg_temp.as_user('a0000000-0000-0000-0000-00000000000a');
 insert into t_ids select 'a1', s.id, s.ticket_no from public.submit_grievance(
   (select id from public.categories where slug = 'water'), 1, 'Test street', null, null, null,
-  'Test water problem', 'No water supply in the test street for days.', 'normal', 'Citizen A', 'ta', true) s;
+  'Test water problem', 'No water supply in the test street for days.', 'normal', 'Citizen A', '919000000101', 'ta', true) s;
 select matches((select ticket from t_ids where k = 'a1'), '^KLT-\d{4}-\d{6}$', 'ticket number format KLT-YYYY-NNNNNN');
 select is((select count(*)::int from public.grievance_updates where grievance_id = (select id from t_ids where k = 'a1') and status = 'received'), 1, 'a received update is created');
 select isnt((select due_at from public.grievances where id = (select id from t_ids where k = 'a1')), null, 'due date is set');
 select ok((select due_at between now() + interval '71 hours' and now() + interval '73 hours' from public.grievances where id = (select id from t_ids where k = 'a1')), 'due date follows the category SLA (72h)');
-select throws_ok($$ select * from public.submit_grievance(1, 1, 'Street', null, null, null, 'Title here', 'Long enough description', 'normal', 'A', 'ta', false) $$, 'P0001', 'consent_required', 'consent is required');
+select throws_ok($$ select * from public.submit_grievance(1, 1, 'Street', null, null, null, 'Title here', 'Long enough description', 'normal', 'A', '919000000101', 'ta', false) $$, 'P0001', 'consent_required', 'consent is required');
 
 -- 1. anonymous user cannot read any grievance, update, or media
 select pg_temp.as_anon();
 select is((select count(*)::int from public.grievances), 0, 'anon reads no grievances');
 select is((select count(*)::int from public.grievance_updates), 0, 'anon reads no updates');
 select is((select count(*)::int from public.media), 0, 'anon reads no media');
-select throws_ok($$ select * from public.submit_grievance(1, 1, 'Street', null, null, null, 'Title here', 'Long enough description', 'normal', 'A', 'ta', true) $$, '42501', null, 'anon cannot call submit_grievance');
+select throws_ok($$ select * from public.submit_grievance(1, 1, 'Street', null, null, null, 'Title here', 'Long enough description', 'normal', 'A', '919000000101', 'ta', true) $$, '42501', null, 'anon cannot call submit_grievance');
 
 -- 2. citizen B cannot read citizen A's grievance, updates or media
 select pg_temp.as_admin();
@@ -78,17 +78,17 @@ select pg_temp.as_user('a0000000-0000-0000-0000-00000000000a');
 select throws_ok($$ insert into public.grievances (citizen_id, category_id, area_id, street, title, description, consent_at) values (auth.uid(), 1, 1, 'Street', 'Direct insert', 'Direct insert attempt', now()) $$, '42501', null, 'citizen cannot insert into grievances directly');
 
 -- 5. 6th submission in 24h raises rate_limited
-select public.submit_grievance(1, 1, 'Street two', null, null, null, 'Second issue', 'Second description text', 'normal', 'Citizen A', 'ta', true);
-select public.submit_grievance(1, 1, 'Street three', null, null, null, 'Third issue', 'Third description text', 'normal', 'Citizen A', 'ta', true);
-select public.submit_grievance(1, 1, 'Street four', null, null, null, 'Fourth issue', 'Fourth description text', 'normal', 'Citizen A', 'ta', true);
-select public.submit_grievance(1, 1, 'Street five', null, null, null, 'Fifth issue', 'Fifth description text', 'normal', 'Citizen A', 'ta', true);
-select throws_ok($$ select * from public.submit_grievance(1, 1, 'Street six', null, null, null, 'Sixth issue', 'Sixth description text', 'normal', 'Citizen A', 'ta', true) $$, 'P0001', 'rate_limited', '6th submission in 24h is rate limited');
+select public.submit_grievance(1, 1, 'Street two', null, null, null, 'Second issue', 'Second description text', 'normal', 'Citizen A', '919000000101', 'ta', true);
+select public.submit_grievance(1, 1, 'Street three', null, null, null, 'Third issue', 'Third description text', 'normal', 'Citizen A', '919000000101', 'ta', true);
+select public.submit_grievance(1, 1, 'Street four', null, null, null, 'Fourth issue', 'Fourth description text', 'normal', 'Citizen A', '919000000101', 'ta', true);
+select public.submit_grievance(1, 1, 'Street five', null, null, null, 'Fifth issue', 'Fifth description text', 'normal', 'Citizen A', '919000000101', 'ta', true);
+select throws_ok($$ select * from public.submit_grievance(1, 1, 'Street six', null, null, null, 'Sixth issue', 'Sixth description text', 'normal', 'Citizen A', '919000000101', 'ta', true) $$, 'P0001', 'rate_limited', '6th submission in 24h is rate limited');
 
 -- B submits in area 2 (outside the coordinator's areas)
 select pg_temp.as_user('b0000000-0000-0000-0000-00000000000b');
 insert into t_ids select 'b1', s.id, s.ticket_no from public.submit_grievance(
   (select id from public.categories where slug = 'roads'), 2, 'Other street', null, null, null,
-  'Pothole test issue', 'Big pothole in the other street.', 'normal', 'Citizen B', 'en', true) s;
+  'Pothole test issue', 'Big pothole in the other street.', 'normal', 'Citizen B', '919000000102', 'en', true) s;
 
 -- 6. coordinator sees only their areas; volunteer only assigned tickets
 select pg_temp.as_user('c0000000-0000-0000-0000-00000000000c');
@@ -109,13 +109,20 @@ select ok((select bool_and(note_ta <> 'internal only') from public.get_public_ti
 select is((select staff_first_name from public.get_public_timeline((select id from t_ids where k = 'a1')) where status = 'resolved'), 'Test', 'timeline shows staff first name only');
 
 -- 7. rate_grievance works once, only when resolved
-select throws_ok($$ select public.rate_grievance((select id from t_ids where k = 'b1'), 5, null) $$, 'P0001', 'not_allowed', 'cannot rate someone else''s / unresolved ticket');
-select lives_ok($$ select public.rate_grievance((select id from t_ids where k = 'a1'), 4, 'good') $$, 'can rate a resolved ticket');
-select throws_ok($$ select public.rate_grievance((select id from t_ids where k = 'a1'), 5, 'again') $$, 'P0001', 'not_allowed', 'cannot rate twice');
+select throws_ok($$ select public.rate_grievance((select ticket from t_ids where k = 'b1'), '919000000102', 5, null) $$, 'P0001', 'not_allowed', 'cannot rate someone else''s / unresolved ticket');
+select lives_ok($$ select public.rate_grievance((select ticket from t_ids where k = 'a1'), '919000000101', 4, 'good') $$, 'can rate a resolved ticket');
+select throws_ok($$ select public.rate_grievance((select ticket from t_ids where k = 'a1'), '919000000101', 5, 'again') $$, 'P0001', 'not_allowed', 'cannot rate twice');
+
+-- tracking needs ticket AND matching mobile (works for anon from any device)
+select pg_temp.as_anon();
+select isnt(public.track_grievance((select ticket from t_ids where k = 'a1'), '919000000101'), null, 'track works with ticket + matching mobile');
+select is(public.track_grievance((select ticket from t_ids where k = 'a1'), '919000000102'), null, 'track fails with a different mobile');
+select ok(public.track_grievance((select ticket from t_ids where k = 'a1'), '919000000101')::text !~ '(919000000101|internal only|Citizen A)', 'tracking result has no phone, name or internal notes');
+select throws_ok($$ select public.rate_grievance((select ticket from t_ids where k = 'b1'), '919000000101', 5, null) $$, 'P0001', 'not_allowed', 'cannot rate with the wrong mobile');
 
 -- 9. get_public_stats() returns no personal fields
 select pg_temp.as_anon();
-select ok(public.get_public_stats()::text !~* '"(phone|full_name|citizen_id|street|landmark|description|feedback|title|lat|lng)"\s*:' and public.get_public_stats()::text !~ '9100000001', 'public stats contain no personal fields');
+select ok(public.get_public_stats()::text !~* '"(phone|full_name|citizen_id|street|landmark|description|feedback|title|lat|lng)"\s*:' and public.get_public_stats()::text !~ '9190000001', 'public stats contain no personal fields');
 
 select * from finish();
 rollback;
