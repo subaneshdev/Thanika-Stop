@@ -26,6 +26,7 @@ export function SubscribeForm({ locale }: { locale: string }) {
 
   return (
     <form
+      method="post"
       className="space-y-4"
       onSubmit={async (e) => {
         e.preventDefault();

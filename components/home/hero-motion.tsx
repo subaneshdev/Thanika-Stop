@@ -10,6 +10,8 @@ import { useEffect } from "react";
 export function HeroMotion() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Phones keep native scrolling with no pin: cheaper, and it keeps the first paint stable.
+    if (!matchMedia("(min-width: 768px)").matches) return;
     let cleanup = () => {};
     const start = async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
@@ -25,6 +27,7 @@ export function HeroMotion() {
             end: "+=120%",
             scrub: 0.6,
             pin: true,
+            pinSpacer: "#hero-pin",
           },
         });
         gsap.utils.toArray<HTMLElement>("#hero [data-depth]").forEach((el) => {
@@ -36,10 +39,12 @@ export function HeroMotion() {
       });
       cleanup = () => ctx.revert();
     };
-    const id =
-      "requestIdleCallback" in window
-        ? requestIdleCallback(() => void start())
-        : setTimeout(start, 200);
+    // Wait for the once-per-session intro to finish before wiring scroll effects.
+    const delay = document.documentElement.dataset.intro ? 3300 : 0;
+    const id = window.setTimeout(
+      () => ("requestIdleCallback" in window ? requestIdleCallback(() => void start()) : start()),
+      delay,
+    );
 
     // Lenis smooth scroll on desktop only (native scroll on touch devices)
     let lenisStop = () => {};
@@ -59,7 +64,7 @@ export function HeroMotion() {
       });
     }
     return () => {
-      if (typeof id === "number" && "cancelIdleCallback" in window) cancelIdleCallback(id);
+      clearTimeout(id);
       cleanup();
       lenisStop();
     };

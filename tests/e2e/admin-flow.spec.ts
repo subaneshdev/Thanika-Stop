@@ -23,6 +23,7 @@ async function resetFactors(email: string) {
 async function signIn(page: Page, email: string, password: string) {
   await resetFactors(email);
   await page.goto("/admin");
+  await page.waitForLoadState("networkidle");
   await expect(page).toHaveURL(/\/admin\/login/);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
@@ -37,11 +38,13 @@ async function signIn(page: Page, email: string, password: string) {
 test("password alone does not open the panel", async ({ page }) => {
   await resetFactors("coordinator@demo.local");
   await page.goto("/admin/login");
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Email").fill("coordinator@demo.local");
   await page.getByLabel("Password").fill("demo-coordinator-password");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page).toHaveURL(/\/admin\/mfa/);
   await page.goto("/admin");
+  await page.waitForLoadState("networkidle");
   await expect(page).toHaveURL(/\/admin\/mfa/);
   const res = await page.request.get("/admin/export");
   expect(res.status()).toBe(401);
@@ -85,10 +88,13 @@ test("super admin updates a ticket and the citizen sees only the public note", a
   await expect(page.getByText("Assigned.")).toBeVisible();
 
   await page.goto("/admin/audit");
+
+  await page.waitForLoadState("networkidle");
   await expect(page.getByRole("cell", { name: "reveal_phone" }).first()).toBeVisible();
 
   // Citizen view (ticket + mobile) shows the public note, never the internal one.
   await page.goto("/en/track");
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Ticket number").fill(ticketNo);
   await page.getByLabel("Mobile number", { exact: true }).fill(mobile);
   await page.getByRole("button", { name: "Show status" }).click();
@@ -101,5 +107,6 @@ test("coordinator sees only their areas and no admin-only pages", async ({ page 
   await expect(page.getByText("Tickets in your areas.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Staff" })).toHaveCount(0);
   await page.goto("/admin/staff");
+  await page.waitForLoadState("networkidle");
   await expect(page).toHaveURL(/error=forbidden/);
 });

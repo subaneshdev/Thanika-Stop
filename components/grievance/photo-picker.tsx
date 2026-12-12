@@ -116,6 +116,7 @@ export function PhotoPicker({
         multiple
         className="sr-only"
         tabIndex={-1}
+        aria-label={t("addPhoto")}
         onChange={(e) => onFiles(e.target.files)}
       />
       <p id={hintId} className="sr-only">

@@ -326,15 +326,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="max-w-2xl text-lg text-white/90">{t("knowSub")}</p>
           {areas.length ? (
             <div className="space-y-2">
-              <p className="text-sm font-bold tracking-wider text-tvk-yellow uppercase">
+              <p className="text-sm font-bold tracking-wider text-white uppercase">
                 {t("areasServe")}
               </p>
               <ul className="flex flex-wrap gap-2">
                 {areas.map((a) => (
-                  <li
-                    key={a.id}
-                    className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold"
-                  >
+                  <li key={a.id} className="rounded-full bg-ink/35 px-4 py-2 text-sm font-semibold">
                     {en ? a.name_en : a.name_ta}
                   </li>
                 ))}

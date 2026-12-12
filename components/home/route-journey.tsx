@@ -41,7 +41,7 @@ export function RouteJourney({ stops }: { stops: { title: string; body: string }
             </span>
             <div>
               <h3 className="font-display text-2xl text-white">{s.title}</h3>
-              <p className="mt-1 text-white/80">{s.body}</p>
+              <p className="mt-1 text-white">{s.body}</p>
             </div>
           </li>
         ))}

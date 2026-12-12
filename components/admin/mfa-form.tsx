@@ -73,7 +73,7 @@ export function MfaForm() {
     return <p className="text-sm text-charcoal">{error ?? "Loading…"}</p>;
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form method="post" onSubmit={onSubmit} className="space-y-4">
       {state.step === "enroll" ? (
         <div className="space-y-3 text-sm text-charcoal">
           <p>

@@ -30,6 +30,7 @@ export function AppointmentForm() {
   return (
     <Card>
       <form
+        method="post"
         className="space-y-5"
         noValidate
         onSubmit={async (e) => {

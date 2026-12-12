@@ -6,8 +6,10 @@ import { MobileBottomBar } from "@/components/site/mobile-bottom-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { routing } from "@/i18n/routing";
+import { alternates } from "@/lib/seo";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { SiteAnalytics } from "@/components/analytics";
 import { WelcomeCard } from "@/components/welcome/welcome-card";
 import { getAsset } from "@/lib/assets";
 import { getCategories, getContent, getSettings, pick } from "@/lib/data";
@@ -33,7 +35,19 @@ export async function generateMetadata({
     metadataBase: new URL(publicEnv.siteUrl),
     title: t("title"),
     description: t("description"),
-    alternates: { languages: { ta: "/ta", en: "/en" } },
+    // Home page links; every other page sets its own canonical + hreflang (lib/seo.ts).
+    alternates: alternates(locale),
+    openGraph: {
+      type: "website",
+      siteName: locale === "en" ? "Thanika Stop" : "தணிகா ஸ்டாப்",
+      title: t("title"),
+      description: t("description"),
+      locale: locale === "en" ? "en_IN" : "ta_IN",
+      alternateLocale: locale === "en" ? "ta_IN" : "en_IN",
+      images: [{ url: `/og/og-${locale}.png`, width: 1200, height: 630, alt: t("title") }],
+    },
+    twitter: { card: "summary_large_image", images: [`/og/og-${locale}.png`] },
+    icons: { icon: "/favicon.ico" },
   };
 }
 
@@ -79,6 +93,7 @@ export default async function LocaleLayout({
           />
           <MobileBottomBar phone={settings.office_phone} whatsapp={settings.office_whatsapp} />
         </NextIntlClientProvider>
+        {process.env.VERCEL === "1" && <SiteAnalytics />}
       </body>
     </html>
   );

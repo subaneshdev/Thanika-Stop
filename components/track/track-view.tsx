@@ -57,7 +57,7 @@ export function TrackView({
   if (!g) {
     return (
       <Card className="mx-auto max-w-xl">
-        <form onSubmit={find} className="space-y-5" noValidate>
+        <form method="post" onSubmit={find} className="space-y-5" noValidate>
           <Field id="ticket" label={t("ticket")}>
             <Input
               value={ticketNo}

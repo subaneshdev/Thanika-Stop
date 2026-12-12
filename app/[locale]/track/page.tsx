@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/site/page-header";
@@ -11,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "track" });
-  return { title: t("title"), description: t("intro") };
+  return pageMeta(locale, "/track", t("title"), t("intro"));
 }
 
 export default async function TrackPage({

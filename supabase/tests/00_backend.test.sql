@@ -1,7 +1,7 @@
 -- Thanika Stop · backend tests (§9.7). Run: pnpm db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(46);
+select plan(48);
 
 -- helpers ---------------------------------------------------------------
 create or replace function pg_temp.as_user(p_uid uuid) returns void language plpgsql as $$
@@ -148,6 +148,10 @@ select throws_ok($$ select public.call_edge('retention') $$, '42501', null, 'sta
 select pg_temp.as_admin();
 select is((select count(*)::int from cron.job where jobname in ('sla-reminders', 'retention')), 2, 'SLA and retention jobs are scheduled');
 select lives_ok($$ select public.call_edge('retention') $$, 'call_edge is a no-op until Vault secrets are set');
+
+-- hardening
+select is((select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity), 0, 'every public table has RLS enabled');
+select ok(not has_table_privilege('anon', 'public.grievances', 'TRUNCATE') and not has_table_privilege('authenticated', 'public.staff', 'TRUNCATE'), 'API roles cannot TRUNCATE');
 
 select * from finish();
 rollback;

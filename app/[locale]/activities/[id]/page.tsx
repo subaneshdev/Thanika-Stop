@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -15,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, id } = await params;
   const a = await getActivity(id);
-  return a ? { title: pick(locale, a.title_ta, a.title_en) } : {};
+  return a ? pageMeta(locale, `/activities/${id}`, pick(locale, a.title_ta, a.title_en) ?? "") : {};
 }
 
 export default async function ActivityPage({

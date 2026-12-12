@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { VolunteerForm } from "@/components/forms/volunteer-form";
@@ -11,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages" });
-  return { title: t("volTitle"), description: t("volIntro") };
+  return pageMeta(locale, "/volunteer", t("volTitle"), t("volIntro"));
 }
 
 export default async function VolunteerPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -294,7 +294,7 @@ export function GrievanceForm({
           </p>
         ) : null}
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
+        <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
           <h2
             ref={stepHeading}
             tabIndex={-1}

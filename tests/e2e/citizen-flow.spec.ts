@@ -5,6 +5,7 @@ test.skip(!process.env.E2E_SUPABASE, "requires local Supabase");
 
 test("submit a grievance, get a ticket, then track it", async ({ page }) => {
   await page.goto("/en/grievance?c=streetlights");
+  await page.waitForLoadState("networkidle");
   await expect(page.getByRole("radio", { name: /Streetlights/ })).toBeChecked();
   await page.getByLabel("Short title").fill("Streetlight off near the park");
   await page
@@ -34,11 +35,14 @@ test("submit a grievance, get a ticket, then track it", async ({ page }) => {
   await expect(page.getByText("Your grievance has been received.")).toBeVisible();
 
   await page.goto("/en/my");
+
+  await page.waitForLoadState("networkidle");
   await expect(page.getByText(ticketNo)).toBeVisible();
 });
 
 test("tracking with the wrong mobile shows not found", async ({ page }) => {
   await page.goto("/en/track?t=KLT-2026-000004");
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Mobile number", { exact: true }).fill("9000000999");
   await page.getByRole("button", { name: "Show status" }).click();
   await expect(page.getByText(/No ticket with this number/)).toBeVisible();

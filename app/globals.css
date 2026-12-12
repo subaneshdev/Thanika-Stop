@@ -361,8 +361,9 @@ html[data-intro] .hero-sun {
 html[data-intro] .hero-p1 {
   animation: slide-in-left 0.9s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+/* The main portrait is the largest paint: it moves in but never starts invisible. */
 html[data-intro] .hero-p2 {
-  animation: rise-in 0.9s 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: rise-in-solid 0.9s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 html[data-intro] .hero-p3 {
   animation: slide-in-right 0.9s 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -406,6 +407,11 @@ html[data-intro] header {
   from {
     transform: translateX(30%);
     opacity: 0;
+  }
+}
+@keyframes rise-in-solid {
+  from {
+    translate: 0 8%;
   }
 }
 @keyframes rise-in {

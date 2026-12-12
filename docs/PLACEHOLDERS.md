@@ -15,3 +15,7 @@ Nothing here may be invented. Until confirmed, the site shows a clearly marked p
 | Official TVK brand hex values                                                         | Design tokens                              | Using spec values                                            |
 | Welcome and guide messages (approval of default text)                                 | Welcome card, form guide panel             | Awaiting approval                                            |
 | Domain                                                                                | Deploy                                     | [PLACEHOLDER]                                                |
+| Privacy notice wording (DPDP Act draft)                                               | `/privacy`                                 | Awaiting approval                                            |
+| WhatsApp message templates                                                            | Notifications (docs/NOTIFICATIONS.md)      | Draft, needs Meta approval                                   |
+| Consent for `public/real/community-meals` (residents' faces, a poster)                | Not used until consent is confirmed        | Needs consent                                                |
+| Missing images: `hero-wave`, `welcome-invite`                                         | Hero, welcome card hover                   | Not provided (site falls back gracefully)                    |

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GrievanceForm } from "@/components/grievance/grievance-form";
@@ -12,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "form" });
-  return { title: t("title"), description: t("intro") };
+  return pageMeta(locale, "/grievance", t("title"), t("intro"));
 }
 
 export default async function GrievancePage({

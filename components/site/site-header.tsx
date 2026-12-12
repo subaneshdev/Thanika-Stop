@@ -88,7 +88,7 @@ export function SiteHeader() {
         )}
       >
         <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center gap-4 px-4 sm:px-6">
-          <Link href="/" className="rounded-md" aria-label={t("home")}>
+          <Link href="/" className="rounded-md" title={t("home")}>
             <Logo inverted={transparent} />
           </Link>
 

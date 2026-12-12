@@ -43,6 +43,7 @@ export function VolunteerForm({
   return (
     <Card>
       <form
+        method="post"
         className="space-y-6"
         noValidate
         onSubmit={async (e) => {

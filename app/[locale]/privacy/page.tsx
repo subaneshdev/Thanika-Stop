@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DataRequestForm } from "@/components/forms/data-request-form";
@@ -10,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages" });
-  return { title: t("privacyTitle"), description: t("privacyIntro") };
+  return pageMeta(locale, "/privacy", t("privacyTitle"), t("privacyIntro"));
 }
 
 // Draft notice: the office must review it (and adjust retention periods in admin → settings) before launch.

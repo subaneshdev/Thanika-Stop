@@ -1,8 +1,11 @@
-/** Indian mobile numbers: 10 digits starting 6–9. Stored by Supabase as 91XXXXXXXXXX (no +). */
+// The reserved demo range (+91 00000 xxxxx) used by the local seed works only when enabled.
+const allowDemo = process.env.NEXT_PUBLIC_ALLOW_DEMO_NUMBERS === "1";
+
+/** Indian mobile numbers: 10 digits starting 6–9. Stored as 91XXXXXXXXXX (no +). */
 export function normalizeIndianMobile(input: string): string | null {
   const digits = input.replace(/\D/g, "");
   const local = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
-  if (!/^[6-9]\d{9}$/.test(local) && !/^0{5}\d{5}$/.test(local)) return null;
+  if (!/^[6-9]\d{9}$/.test(local) && !(allowDemo && /^0{5}\d{5}$/.test(local))) return null;
   return `91${local}`;
 }
 

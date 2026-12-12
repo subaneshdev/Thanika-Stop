@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { MessageCircle, Phone } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -15,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages" });
-  return { title: t("contactTitle"), description: t("contactIntro") };
+  return pageMeta(locale, "/contact", t("contactTitle"), t("contactIntro"));
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActivityCard } from "@/components/activity-card";
@@ -16,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages" });
-  return { title: t("activitiesTitle"), description: t("activitiesIntro") };
+  return pageMeta(locale, "/activities", t("activitiesTitle"), t("activitiesIntro"));
 }
 
 export default async function ActivitiesPage({

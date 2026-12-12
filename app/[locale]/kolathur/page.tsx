@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -17,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages" });
-  return { title: t("kolathurTitle"), description: t("kolathurIntro") };
+  return pageMeta(locale, "/kolathur", t("kolathurTitle"), t("kolathurIntro"));
 }
 
 export default async function KolathurPage({ params }: { params: Promise<{ locale: string }> }) {
