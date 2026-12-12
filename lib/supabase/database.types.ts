@@ -689,6 +689,7 @@ export type Database = {
           title: string;
         }[];
       };
+      staff_find_by_phone: { Args: { p_phone: string }; Returns: string[] };
       staff_mark_duplicate: { Args: { p_id: string; p_of: string }; Returns: undefined };
       staff_reveal_phone: { Args: { p_id: string }; Returns: string };
       staff_role_of: {
@@ -704,6 +705,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      staff_weekly_summary: { Args: Record<PropertyKey, never>; Returns: Json };
       submit_grievance: {
         Args: {
           p_area_id: number;

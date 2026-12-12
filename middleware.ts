@@ -8,6 +8,13 @@ const COOKIE = "NEXT_LOCALE";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Staff panel: English only, no locale prefix; just keep the auth session fresh.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    const response = NextResponse.next({ request });
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return updateSession(request, response);
+  }
   const first = pathname.split("/")[1];
   const hasLocalePrefix = (routing.locales as readonly string[]).includes(first);
 
@@ -32,6 +39,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, API routes, admin (own auth, English UI) and static files.
-  matcher: ["/((?!api|admin|_next|_vercel|.*\\..*).*)"],
+  // Skip Next internals, API routes and static files.
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };

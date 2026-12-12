@@ -1,12 +1,18 @@
 -- Thanika Stop · backend tests (§9.7). Run: pnpm db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(36);
+select plan(43);
 
 -- helpers ---------------------------------------------------------------
 create or replace function pg_temp.as_user(p_uid uuid) returns void language plpgsql as $$
 begin
-  perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated')::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+-- password-only session (no second factor)
+create or replace function pg_temp.as_user_aal1(p_uid uuid) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated', 'aal', 'aal1')::text, true);
   perform set_config('role', 'authenticated', true);
 end $$;
 create or replace function pg_temp.as_anon() returns void language plpgsql as $$
@@ -123,6 +129,18 @@ select throws_ok($$ select public.rate_grievance((select ticket from t_ids where
 -- 9. get_public_stats() returns no personal fields
 select pg_temp.as_anon();
 select ok(public.get_public_stats()::text !~* '"(phone|full_name|citizen_id|street|landmark|description|feedback|title|lat|lng)"\s*:' and public.get_public_stats()::text !~ '9190000001', 'public stats contain no personal fields');
+
+-- admin panel: MFA required for staff powers; phone hidden from plain SELECT; audited phone search
+select pg_temp.as_user_aal1('e0000000-0000-0000-0000-00000000000e');
+select is((select count(*)::int from public.grievances where id = (select id from t_ids where k = 'b1')), 0, 'super_admin without MFA (aal1) sees no grievances');
+select throws_ok($$ select public.staff_add_note((select id from t_ids where k = 'b1'), 'x note') $$, 'P0001', 'not_allowed', 'staff RPCs refuse an aal1 session');
+select pg_temp.as_user('e0000000-0000-0000-0000-00000000000e');
+select is((select count(*)::int from public.grievances where id = (select id from t_ids where k = 'b1')), 1, 'super_admin with MFA sees every grievance');
+select throws_ok($$ select citizen_phone from public.grievances limit 1 $$, '42501', null, 'citizen_phone cannot be read with a plain SELECT');
+select is((select count(*)::int from public.staff_find_by_phone('9000000102')), 1, 'staff can search by 10-digit mobile');
+select isnt(public.staff_weekly_summary(), null, 'weekly summary works for staff');
+select pg_temp.as_user('b0000000-0000-0000-0000-00000000000b');
+select is(public.staff_weekly_summary(), null, 'weekly summary is null for citizens');
 
 select * from finish();
 rollback;
