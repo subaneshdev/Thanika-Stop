@@ -148,9 +148,7 @@ export function WelcomeCard({
               title="AI-generated image · AI உருவாக்கிய படம்"
               className={cn(
                 "absolute inset-x-0 bottom-0 bg-ink/80 text-center font-bold text-white",
-                electionMode
-                  ? "h-[34%] text-[10px] leading-[19px]"
-                  : "h-[26%] text-[8px] leading-[15px]",
+                electionMode ? "h-[34%] text-[10px] leading-[19px]" : "sr-only",
               )}
             >
               AI
