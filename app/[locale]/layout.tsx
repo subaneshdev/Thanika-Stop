@@ -39,7 +39,7 @@ export async function generateMetadata({
     alternates: alternates(locale),
     openGraph: {
       type: "website",
-      siteName: locale === "en" ? "Thanika Stop" : "தணிகா ஸ்டாப்",
+      siteName: locale === "en" ? "Kolathur Kural" : "கொளத்தூர் குரல்",
       title: t("title"),
       description: t("description"),
       locale: locale === "en" ? "en_IN" : "ta_IN",

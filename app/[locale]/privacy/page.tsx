@@ -31,7 +31,7 @@ const SECTIONS = {
     ],
     [
       "யார் பார்க்கலாம்",
-      "தணிகா ஸ்டாப் அலுவலகப் பணியாளர்களும், உங்கள் புகாருக்கு ஒதுக்கப்பட்ட தன்னார்வலரும் மட்டுமே. உங்கள் பெயரும் மொபைல் எண்ணும் ஒருபோதும் பொதுவில் காட்டப்படாது, விற்கப்படாது.",
+      "கொளத்தூர் குரல் அலுவலகப் பணியாளர்களும், உங்கள் புகாருக்கு ஒதுக்கப்பட்ட தன்னார்வலரும் மட்டுமே. உங்கள் பெயரும் மொபைல் எண்ணும் ஒருபோதும் பொதுவில் காட்டப்படாது, விற்கப்படாது.",
     ],
     [
       "குக்கீகள்",
@@ -54,7 +54,7 @@ const SECTIONS = {
     ],
     [
       "Who sees it",
-      "Only Thanika Stop office staff and the volunteer assigned to your grievance. Your name and mobile number are never shown publicly and never sold.",
+      "Only Kolathur Kural office staff and the volunteer assigned to your grievance. Your name and mobile number are never shown publicly and never sold.",
     ],
     [
       "Cookies",

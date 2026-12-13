@@ -34,7 +34,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <div className="mb-3 flex items-center justify-between gap-2 px-2 lg:mb-6 lg:block">
           <div className="flex items-center gap-2">
             <BusStopSign className="h-8 w-auto" />
-            <span className="font-bold">Thanika Stop</span>
+            <span className="font-bold">Kolathur Kural</span>
           </div>
           <div className="text-right lg:mt-4 lg:text-left">
             <p className="text-sm font-semibold">{me.displayName}</p>

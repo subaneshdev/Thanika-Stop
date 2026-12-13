@@ -15,7 +15,7 @@ export function LanguageToggle({ inverted }: { inverted?: boolean }) {
       {routing.locales.map((l, i) => (
         <span key={l} className="flex items-center gap-1">
           {i > 0 && (
-            <span aria-hidden className="text-silver">
+            <span aria-hidden className="text-silver max-[359px]:hidden">
               |
             </span>
           )}
@@ -24,7 +24,7 @@ export function LanguageToggle({ inverted }: { inverted?: boolean }) {
             locale={l}
             aria-current={l === locale ? "true" : undefined}
             className={cn(
-              "inline-flex min-h-12 min-w-12 items-center justify-center rounded-input px-2",
+              "inline-flex min-h-12 min-w-11 items-center justify-center rounded-input px-1.5 sm:min-w-12 sm:px-2",
               l === locale
                 ? inverted
                   ? "text-tvk-yellow underline underline-offset-4"

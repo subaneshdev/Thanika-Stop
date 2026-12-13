@@ -91,8 +91,8 @@ export default async function StyleguidePage({ params }: { params: Promise<{ loc
         </h1>
         <p className="max-w-2xl text-lg text-charcoal">
           {t(
-            "தணிகா ஸ்டாப் தளத்தின் நிறங்கள், எழுத்துருக்கள், கொளத்தூர் கோட்டோவியங்கள் மற்றும் கூறுகள்.",
-            "Colours, type, Kolathur line-art and components of the Thanika Stop portal.",
+            "கொளத்தூர் குரல் தளத்தின் நிறங்கள், எழுத்துருக்கள், கொளத்தூர் கோட்டோவியங்கள் மற்றும் கூறுகள்.",
+            "Colours, type, Kolathur line-art and components of the Kolathur Kural portal.",
           )}
         </p>
       </div>

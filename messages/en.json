@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Thanika Stop · Kolathur Public Grievance Portal",
+    "title": "Kolathur Kural · Kolathur Public Grievance Portal",
     "description": "A public grievance portal for the people of Kolathur. Your stop for every problem — we ride with you till it's solved."
   },
   "brand": {
-    "name": "Thanika Stop",
+    "name": "Kolathur Kural",
     "tagline": "Your stop for every problem — we ride with you till it's solved.",
     "short": "Next stop: Solution."
   },
@@ -51,7 +51,7 @@
     "walkCta": "Become a volunteer",
     "waTitle": "Updates on WhatsApp",
     "waBody": "Get key announcements, monsoon alerts and camp details.",
-    "waConsent": "I agree to receive WhatsApp updates from the Thanika Stop office. I can stop any time.",
+    "waConsent": "I agree to receive WhatsApp updates from the Kolathur Kural office. I can stop any time.",
     "waSubmit": "Sign up",
     "waDone": "Thank you! You're signed up.",
     "monsoonTitle": "Monsoon help",
@@ -149,7 +149,7 @@
     "name": "Your name",
     "mobile": "Mobile number",
     "mobileHint": "You'll need this number to track your ticket. Never shown publicly.",
-    "consent": "I consent to the Thanika Stop office using my name, mobile number and grievance details only to resolve this grievance, under India's Digital Personal Data Protection Act, 2023.",
+    "consent": "I consent to the Kolathur Kural office using my name, mobile number and grievance details only to resolve this grievance, under India's Digital Personal Data Protection Act, 2023.",
     "privacyLink": "Read the privacy notice",
     "submit": "Submit grievance",
     "uploading": "Uploading photos…",
@@ -191,7 +191,7 @@
     "share": "Share on WhatsApp",
     "trackNow": "Track now",
     "another": "Report another",
-    "shareText": "My grievance is registered at Thanika Stop. Ticket: {ticket}. Track it: {url}"
+    "shareText": "My grievance is registered at Kolathur Kural. Ticket: {ticket}. Track it: {url}"
   },
   "track": {
     "title": "Track your grievance",
@@ -296,7 +296,7 @@
     "engage": "Engage",
     "office": "Office contact",
     "social": "Social",
-    "rights": "© {year} Thanika Stop",
+    "rights": "© {year} Kolathur Kural",
     "officeOf": "Office of M.T.C. N. Thanika"
   },
   "welcome": {
@@ -307,7 +307,7 @@
     "close": "Close",
     "quick": "Quick categories",
     "dialog": "Welcome",
-    "defaultText": "Welcome to Thanika Stop! I'm your M.T.C. N. Thanika. Every street's problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You'll get a ticket number, and my team and I will stay with you until it's solved.",
+    "defaultText": "Welcome to Kolathur Kural! I'm your M.T.C. N. Thanika. Every street's problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You'll get a ticket number, and my team and I will stay with you until it's solved.",
     "chip": "Need help? Register a grievance",
     "chipOpen": "Show the welcome message again",
     "listen": "🔊 Listen in his voice"

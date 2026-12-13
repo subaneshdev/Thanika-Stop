@@ -3,7 +3,7 @@ import { fontVariables } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Thanika Stop · Staff", template: "%s · Thanika Stop staff" },
+  title: { default: "Kolathur Kural · Staff", template: "%s · Kolathur Kural staff" },
   robots: { index: false, follow: false },
 };
 

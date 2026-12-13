@@ -2,11 +2,11 @@ import json
 # key: (ta, en)
 M = {
  "meta": {
-  "title": ("தணிகா ஸ்டாப் · கொளத்தூர் பொது புகார் தளம்", "Thanika Stop · Kolathur Public Grievance Portal"),
+  "title": ("கொளத்தூர் குரல் · கொளத்தூர் பொது புகார் தளம்", "Kolathur Kural · Kolathur Public Grievance Portal"),
   "description": ("கொளத்தூர் மக்களுக்கான பொது புகார் தளம். உங்கள் குறைக்கு இங்கே ஒரு நிறுத்தம், தீர்வு வரை எங்கள் பயணம்.", "A public grievance portal for the people of Kolathur. Your stop for every problem — we ride with you till it's solved."),
  },
  "brand": {
-  "name": ("தணிகா ஸ்டாப்", "Thanika Stop"),
+  "name": ("கொளத்தூர் குரல்", "Kolathur Kural"),
   "tagline": ("உங்கள் குறைக்கு இங்கே ஒரு நிறுத்தம், தீர்வு வரை எங்கள் பயணம்", "Your stop for every problem — we ride with you till it's solved."),
   "short": ("அடுத்த ஸ்டாப்: தீர்வு", "Next stop: Solution."),
  },
@@ -34,7 +34,7 @@ M = {
   "walkTitle": ("என்னுடன் நடந்து வாருங்கள்", "Walk with me"), "walkBody": ("தன்னார்வலராக இணைந்து உங்கள் தெருவின் பிரச்சனைகளைத் தீர்க்க உதவுங்கள்.", "Join as a volunteer and help solve the problems on your street."),
   "walkCta": ("தன்னார்வலராக இணைய", "Become a volunteer"),
   "waTitle": ("WhatsApp-இல் தகவல்கள்", "Updates on WhatsApp"), "waBody": ("முக்கிய அறிவிப்புகள், மழைக்கால எச்சரிக்கைகள் மற்றும் முகாம்கள் பற்றி தெரிந்துகொள்ளுங்கள்.", "Get key announcements, monsoon alerts and camp details."),
-  "waConsent": ("தணிகா ஸ்டாப் அலுவலகத்திடமிருந்து WhatsApp தகவல்கள் பெற ஒப்புக்கொள்கிறேன். எப்போது வேண்டுமானாலும் நிறுத்தலாம்.", "I agree to receive WhatsApp updates from the Thanika Stop office. I can stop any time."),
+  "waConsent": ("கொளத்தூர் குரல் அலுவலகத்திடமிருந்து WhatsApp தகவல்கள் பெற ஒப்புக்கொள்கிறேன். எப்போது வேண்டுமானாலும் நிறுத்தலாம்.", "I agree to receive WhatsApp updates from the Kolathur Kural office. I can stop any time."),
   "waSubmit": ("இணைக", "Sign up"), "waDone": ("நன்றி! நீங்கள் இணைந்துவிட்டீர்கள்.", "Thank you! You're signed up."),
   "monsoonTitle": ("மழைக்கால உதவி", "Monsoon help"), "monsoonBody": ("மழைநீர் தேக்கமா? உடனே பதிவு செய்யுங்கள்.", "Waterlogging? Report it right away."),
   "maintenanceBanner": ("பராமரிப்பு நடைபெறுகிறது. புகார் பதிவு தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.", "Maintenance in progress. Submissions are paused."),
@@ -86,7 +86,7 @@ M = {
   "pinSet": ("இடம் குறிக்கப்பட்டது", "Spot marked"),
   "name": ("உங்கள் பெயர்", "Your name"), "mobile": ("மொபைல் எண்", "Mobile number"),
   "mobileHint": ("நிலை அறிய இந்த எண் தேவைப்படும். பொதுவில் காட்டப்படாது.", "You'll need this number to track your ticket. Never shown publicly."),
-  "consent": ("என் பெயர், மொபைல் எண் மற்றும் புகார் விவரங்களை இந்தப் புகாரைத் தீர்ப்பதற்காக மட்டும் தணிகா ஸ்டாப் அலுவலகம் பயன்படுத்த, டிஜிட்டல் தனிநபர் தரவு பாதுகாப்புச் சட்டம் 2023-இன் படி ஒப்புக்கொள்கிறேன்.", "I consent to the Thanika Stop office using my name, mobile number and grievance details only to resolve this grievance, under India's Digital Personal Data Protection Act, 2023."),
+  "consent": ("என் பெயர், மொபைல் எண் மற்றும் புகார் விவரங்களை இந்தப் புகாரைத் தீர்ப்பதற்காக மட்டும் கொளத்தூர் குரல் அலுவலகம் பயன்படுத்த, டிஜிட்டல் தனிநபர் தரவு பாதுகாப்புச் சட்டம் 2023-இன் படி ஒப்புக்கொள்கிறேன்.", "I consent to the Kolathur Kural office using my name, mobile number and grievance details only to resolve this grievance, under India's Digital Personal Data Protection Act, 2023."),
   "privacyLink": ("தனியுரிமை அறிவிப்பைப் படிக்க", "Read the privacy notice"),
   "submit": ("புகாரைச் சமர்ப்பி", "Submit grievance"), "uploading": ("படங்களைப் பதிவேற்றுகிறது…", "Uploading photos…"),
   "draftRestored": ("உங்கள் முந்தைய வரைவு மீட்டெடுக்கப்பட்டது.", "Your earlier draft was restored."),
@@ -125,7 +125,7 @@ M = {
   "body": ("இந்த எண்ணை வைத்து எப்போது வேண்டுமானாலும் நிலையை அறியலாம். ஒவ்வொரு படியிலும் உங்களுக்குத் தெரிவிப்போம்.", "Use this number to check the status any time. We'll update you at every step."),
   "download": ("டிக்கெட்டைப் பதிவிறக்கு", "Download ticket"), "share": ("WhatsApp-இல் பகிர்", "Share on WhatsApp"),
   "trackNow": ("இப்போதே நிலை அறி", "Track now"), "another": ("இன்னொரு புகார்", "Report another"),
-  "shareText": ("தணிகா ஸ்டாப்பில் என் புகார் பதிவாகியுள்ளது. டிக்கெட்: {ticket}. நிலை அறிய: {url}", "My grievance is registered at Thanika Stop. Ticket: {ticket}. Track it: {url}"),
+  "shareText": ("கொளத்தூர் குரலில் என் புகார் பதிவாகியுள்ளது. டிக்கெட்: {ticket}. நிலை அறிய: {url}", "My grievance is registered at Kolathur Kural. Ticket: {ticket}. Track it: {url}"),
  },
  "track": {
   "title": ("புகார் நிலை அறிய", "Track your grievance"),
@@ -178,7 +178,7 @@ M = {
  "footer": {
   "aiNote": ("இந்தத் தளத்தில் உள்ள எம்.டி.சி. என். தணிகா அவர்களின் சில படங்கள், அனுமதிக்கப்பட்ட புகைப்படங்களிலிருந்து AI மூலம் உருவாக்கப்பட்டவை.", "Some images of M.T.C. N. Thanika on this site are AI-generated from approved photographs."),
   "quick": ("விரைவு இணைப்புகள்", "Quick links"), "engage": ("பங்கேற்க", "Engage"), "office": ("அலுவலகத் தொடர்பு", "Office contact"),
-  "social": ("சமூக ஊடகம்", "Social"), "rights": ("© {year} தணிகா ஸ்டாப்", "© {year} Thanika Stop"),
+  "social": ("சமூக ஊடகம்", "Social"), "rights": ("© {year} கொளத்தூர் குரல்", "© {year} Kolathur Kural"),
   "officeOf": ("எம்.டி.சி. என். தணிகா அலுவலகம்", "Office of M.T.C. N. Thanika"),
  },
  "welcome": {
@@ -187,7 +187,7 @@ M = {
   "cta": ("புகார் பதிவு செய்ய", "Register a Grievance"), "later": ("பின்னர்", "Maybe later"),
   "close": ("மூடு", "Close"), "quick": ("விரைவு வகைகள்", "Quick categories"),
   "dialog": ("வரவேற்பு", "Welcome"),
-  "defaultText": ('தணிகா ஸ்டாப்புக்கு வருக! நான் உங்கள் எம்.டி.சி. என். தணிகா. கொளத்தூரின் ஒவ்வொரு தெருவின் பிரச்சனையும் எனக்கு முக்கியம். குடிநீர், சாலை, கழிவுநீர், தெருவிளக்கு — எதுவாக இருந்தாலும் இங்கே பதிவு செய்யுங்கள். உங்களுக்கு ஒரு டிக்கெட் எண் கிடைக்கும். தீர்வு வரும் வரை நானும் என் குழுவும் உங்களுடன் இருப்போம்.', "Welcome to Thanika Stop! I'm your M.T.C. N. Thanika. Every street's problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You'll get a ticket number, and my team and I will stay with you until it's solved."),
+  "defaultText": ('கொளத்தூர் குரலுக்கு வருக! நான் உங்கள் எம்.டி.சி. என். தணிகா. கொளத்தூரின் ஒவ்வொரு தெருவின் பிரச்சனையும் எனக்கு முக்கியம். குடிநீர், சாலை, கழிவுநீர், தெருவிளக்கு — எதுவாக இருந்தாலும் இங்கே பதிவு செய்யுங்கள். உங்களுக்கு ஒரு டிக்கெட் எண் கிடைக்கும். தீர்வு வரும் வரை நானும் என் குழுவும் உங்களுடன் இருப்போம்.', "Welcome to Kolathur Kural! I'm your M.T.C. N. Thanika. Every street's problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You'll get a ticket number, and my team and I will stay with you until it's solved."),
   "chip": ("உதவி வேண்டுமா? புகார் பதிவு செய்யுங்கள்", "Need help? Register a grievance"),
   "chipOpen": ("வரவேற்பு செய்தியை மீண்டும் காட்டு", "Show the welcome message again"),
   "listen": ("🔊 அவர் குரலில் கேளுங்கள்", "🔊 Listen in his voice"),

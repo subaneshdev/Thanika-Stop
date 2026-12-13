@@ -32,7 +32,7 @@ export function MfaForm() {
       }
       const enrolled = await supabase.auth.mfa.enroll({
         factorType: "totp",
-        friendlyName: `Thanika Stop ${new Date().toISOString().slice(0, 10)}`,
+        friendlyName: `Kolathur Kural ${new Date().toISOString().slice(0, 10)}`,
       });
       if (enrolled.error) return setError("Could not start set-up. Try again.");
       setState({

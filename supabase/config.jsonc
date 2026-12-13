@@ -307,7 +307,7 @@
       // If enabled, users need to confirm their phone number before signing in.
       "enable_confirmations": false,
       // Template for sending OTP to users
-      "template": "Thanika Stop OTP: {{ .Code }}",
+      "template": "Kolathur Kural OTP: {{ .Code }}",
       // Controls the minimum amount of time that must pass before sending another sms otp.
       "max_frequency": "5s",
 

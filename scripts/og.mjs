@@ -11,13 +11,13 @@ const RED = "#c8161d",
   INK = "#111111";
 const copy = {
   ta: {
-    title: "தணிகா ஸ்டாப்",
+    title: "கொளத்தூர் குரல்",
     line: "உங்கள் குறைக்கு இங்கே ஒரு நிறுத்தம்",
     sub: "தீர்வு வரை எங்கள் பயணம்",
     cta: "புகார் பதிவு · நிலை அறிய",
   },
   en: {
-    title: "Thanika Stop",
+    title: "Kolathur Kural",
     line: "Your stop for every problem",
     sub: "We ride with you till it's solved",
     cta: "Report · Track · Kolathur",
@@ -40,7 +40,7 @@ function svg(lang) {
     <path d="M24 40v22M17 62h14" stroke="${PAPER}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
     <circle cx="24" cy="21" r="19" fill="${RED}" stroke="${PAPER}" stroke-width="1.5"/>
     <circle cx="24" cy="21" r="13" fill="${YELLOW}"/>
-    <path d="M17.5 15h13M24 15v14" stroke="${RED}" stroke-width="3.5" fill="none"/>
+    <path d="M19 13v16M29.5 13 19.5 22.5M22.5 20l7 9" stroke="${RED}" stroke-width="3.5" fill="none"/>
   </g>
   <text x="80" y="235" font-family="${font}" font-weight="700" font-size="${lang === "ta" ? 104 : 112}" fill="${PAPER}">${esc(c.title)}</text>
   <rect x="80" y="270" width="120" height="10" fill="${YELLOW}"/>

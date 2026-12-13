@@ -87,7 +87,7 @@ export function SiteHeader() {
             : "border-b-[3px] border-tvk-yellow bg-paper/95 text-ink backdrop-blur-sm",
         )}
       >
-        <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center gap-2 px-3 sm:gap-4 sm:px-6">
           <Link href="/" className="rounded-md" title={t("home")}>
             <Logo inverted={transparent} />
           </Link>
@@ -153,7 +153,7 @@ export function SiteHeader() {
             </Link>
             <button
               type="button"
-              className="inline-flex size-12 items-center justify-center rounded-full lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full sm:size-12 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t("close") : t("menu")}

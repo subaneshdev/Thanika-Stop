@@ -20,7 +20,7 @@ export default async function PrintReport({
     <main className="mx-auto max-w-4xl space-y-6 bg-white p-8 text-ink print:p-0">
       <header className="flex items-start justify-between gap-4 border-b-4 border-tvk-red pb-3">
         <div>
-          <h1 className="text-2xl font-bold">Thanika Stop · Grievance report</h1>
+          <h1 className="text-2xl font-bold">Kolathur Kural · Grievance report</h1>
           <p className="text-sm">
             Kolathur · {dateOnly.format(new Date(range.from))} to{" "}
             {dateOnly.format(new Date(range.to))}

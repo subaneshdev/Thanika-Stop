@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// shadcn/ui Button, restyled to Thanika Stop tokens (full styling in Phase 1).
+// shadcn/ui Button, restyled to Kolathur Kural tokens (full styling in Phase 1).
 const buttonVariants = cva(
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold whitespace-nowrap transition-transform disabled:pointer-events-none disabled:opacity-50 active:translate-y-0.5 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {

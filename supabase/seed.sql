@@ -1,4 +1,4 @@
--- Thanika Stop · seed (§9.8). Local/dev only. Rows marked demo = true must be deleted before launch:
+-- Kolathur Kural · seed (§9.8). Local/dev only. Rows marked demo = true must be deleted before launch:
 --   delete from public.grievances where demo; delete from public.activities where demo;
 
 ------------------------------------------------------------------ categories
@@ -37,8 +37,8 @@ insert into public.areas (name_ta, name_en, pincode, sort, verified) values
 ------------------------------------------------------------------ CMS strings (office must approve; editable in admin)
 insert into public.site_content (key, value_ta, value_en) values
   ('welcome',
-   'தணிகா ஸ்டாப்புக்கு வருக! நான் உங்கள் எம்.டி.சி. என். தணிகா. கொளத்தூரின் ஒவ்வொரு தெருவின் பிரச்சனையும் எனக்கு முக்கியம். குடிநீர், சாலை, கழிவுநீர், தெருவிளக்கு — எதுவாக இருந்தாலும் இங்கே பதிவு செய்யுங்கள். உங்களுக்கு ஒரு டிக்கெட் எண் கிடைக்கும். தீர்வு வரும் வரை நானும் என் குழுவும் உங்களுடன் இருப்போம்.',
-   'Welcome to Thanika Stop! I''m your MTC N. Thanika. Every street''s problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You''ll get a ticket number, and my team and I will stay with you until it''s solved.'),
+   'கொளத்தூர் குரலுக்கு வருக! நான் உங்கள் எம்.டி.சி. என். தணிகா. கொளத்தூரின் ஒவ்வொரு தெருவின் பிரச்சனையும் எனக்கு முக்கியம். குடிநீர், சாலை, கழிவுநீர், தெருவிளக்கு — எதுவாக இருந்தாலும் இங்கே பதிவு செய்யுங்கள். உங்களுக்கு ஒரு டிக்கெட் எண் கிடைக்கும். தீர்வு வரும் வரை நானும் என் குழுவும் உங்களுடன் இருப்போம்.',
+   'Welcome to Kolathur Kural! I''m your MTC N. Thanika. Every street''s problem in Kolathur matters to me. Water, roads, drainage, streetlights — whatever it is, register it here. You''ll get a ticket number, and my team and I will stay with you until it''s solved.'),
   ('guide_step_1', 'முதலில் பிரச்சனையை சொல்லுங்கள்.', 'First, tell us the problem.'),
   ('guide_step_2', 'எந்த தெரு? சரியான இடம் தெரிந்தால் விரைவில் வருவோம்.', 'Which street? If we know the exact spot, we can come sooner.'),
   ('guide_step_3', 'உங்கள் விவரங்கள் பாதுகாப்பாக இருக்கும்.', 'Your details will be kept safe.'),

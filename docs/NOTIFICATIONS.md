@@ -1,6 +1,6 @@
 # Notifications and scheduled jobs
 
-There is **no SMS** anywhere in Thanika Stop. Residents track with ticket number + mobile.
+There is **no SMS** anywhere in Kolathur Kural. Residents track with ticket number + mobile.
 Updates go out on **WhatsApp** (Meta WhatsApp Cloud API) once the office has a WhatsApp
 Business account with approved templates. Until then every function runs in "dry run" mode and
 only logs what it would have sent.
@@ -45,8 +45,8 @@ a draft for the office to approve; it speaks for the office, not in his voice.
 
 **`grievance_status_update`** (Tamil `ta` and English `en`), 4 variables
 
-- ta: `தணிகா ஸ்டாப்: உங்கள் புகார் {{1}} இப்போது "{{2}}". {{3}} நிலையை அறிய: {{4}}`
-- en: `Thanika Stop: your grievance {{1}} is now "{{2}}". {{3}} Track it here: {{4}}`
+- ta: `கொளத்தூர் குரல்: உங்கள் புகார் {{1}} இப்போது "{{2}}". {{3}} நிலையை அறிய: {{4}}`
+- en: `Kolathur Kural: your grievance {{1}} is now "{{2}}". {{3}} Track it here: {{4}}`
 
 **`staff_new_grievance`** (en), 5 variables
 

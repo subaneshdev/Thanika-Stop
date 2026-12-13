@@ -49,9 +49,9 @@ export const BusTicket = forwardRef<HTMLDivElement, BusTicketProps>(function Bus
           className="font-tamil text-xl font-semibold"
           style={{ fontFamily: "var(--font-display-ta)" }}
         >
-          தணிகா ஸ்டாப்
+          கொளத்தூர் குரல்
         </p>
-        <p className="text-[11px] tracking-[0.2em] opacity-90">THANIKA STOP · KOLATHUR</p>
+        <p className="text-[11px] tracking-[0.2em] opacity-90">KOLATHUR KURAL · 600099</p>
       </div>
       <div className="flex items-center justify-between bg-tvk-yellow px-5 py-1.5 text-sm font-bold">
         <span>ROUTE 46</span>

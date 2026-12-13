@@ -1,4 +1,4 @@
-# தணிகா ஸ்டாப் · Thanika Stop
+# கொளத்தூர் குரல் · Kolathur Kural
 
 Bilingual (Tamil default, English) public grievance portal for Kolathur Assembly Constituency, Chennai 600099.
 Next.js 15 (App Router) · Tailwind CSS v4 · shadcn/ui · next-intl · Supabase.
